@@ -1,0 +1,9 @@
+H2 per-period moment equals rho_theta (theta = 0.2, 0.5, 0.8), minimal at theta = 1/2: rho_(1/2) = 0.894427, log = -0.11157
+H1 hiding feedback, theta = 0.3: E[o_t^theta]/bound at t = 5, 10, 20: 1.0002 1.0005 1.0004
+H1 hiding feedback, theta = 0.5: E[o_t^theta]/bound at t = 5, 10, 20: 1.0004 1.0012 1.0142
+H1 hiding feedback, theta = 0.7: E[o_t^theta]/bound at t = 5, 10, 20: 1.0004 0.9998 1.0764
+H3 slope of log E(1-p_t), t = 20..39: hiding feedback -0.1244; rate log rho_(1/2) = -0.1116
+   other feedback, state pushed to 1.5 (rules differ there): slope -0.3686 (faster)
+   other feedback, persistent state 0.9 x: slope -0.2376 (faster)
+H4 gap >= L (1 - p) on every path; slopes of the logs over t = 20..39: doubt -0.1253, gap -0.1256, log rho_(1/2) -0.1116, log r -0.6931
+ALL MINIMAX CHECKS PASSED

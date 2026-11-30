@@ -1,0 +1,8 @@
+G1 moment of the likelihood ratio under an intervention and its maximum over d: 40 instances, error < 1e-18
+G2 4 periods of 1.0   energy 4.0: max_t E p_t = 0.2212 (bound 0.7332); max_t E|gap| = 0.4283 (bound 2.4438)
+G2 16 periods of 0.5  energy 4.0: max_t E p_t = 0.0647 (bound 0.7332); max_t E|gap| = 0.1973 (bound 2.4438)
+G2 1 period of 2.0    energy 4.0: max_t E p_t = 0.1150 (bound 0.7332); max_t E|gap| = 0.1663 (bound 2.4438)
+G3 tolerance 0.50 on the gap: the bound certifies every intervention with energy up to 0.709 sigma^2 (p_init = 0.02, r = 0.7, L = 1.0)
+   energy at the threshold, one period: simulated max gap 0.0717 (tolerance 0.50)
+   energy at the threshold, spread over 10 periods: simulated max gap 0.0780 (tolerance 0.50)
+ALL MODEST-INTERVENTION CHECKS PASSED

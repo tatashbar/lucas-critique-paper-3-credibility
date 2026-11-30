@@ -1,0 +1,21 @@
+seed 20261130
+A1 odds recursion = Bayes' rule: 300 chains of 6 steps, exact
+A2 E[Lambda^theta] = exp(-theta(1-theta) d^2/(2 sigma^2)), E[Lambda] = 1: 40 instances, error < 1e-20
+A3 Gaussian formula for E exp(-c X^2) and its bound: 40 instances, error < 1e-20
+A4 prediction step: predicted odds <= a o + h (exact) and subadditivity of the power: 2000 instances
+A5 double geometric sum: partial sums below and close to delta/((1-delta r)(1-delta rho)): 200 instances
+A6 constant gap: (1/2) Phi(.) <= E(1-p_t) <= min(1-p0, sqrt(o) exp(-t d^2/(8 sigma^2))): 48 cases (largest ratio value/upper 0.959)
+B1 pathwise identity for the gap: holds on 200000 paths, 60 periods (tolerance 1e-8); contraction r = 0.60
+B2 permanent beliefs, theta = 0.3: rho = 0.9522; E(1-p_t) at t = 0, 5, 20, 50: 0.7000 0.1709 0.0084 0.0001; bound: 0.7000 0.7000 0.4842 0.1114
+B2 permanent beliefs, theta = 0.5: rho = 0.9439; E(1-p_t) at t = 0, 5, 20, 50: 0.7000 0.1709 0.0084 0.0001; bound: 0.7000 0.7000 0.4810 0.0850
+B2 permanent beliefs, theta = 0.7: rho = 0.9522; E(1-p_t) at t = 0, 5, 20, 50: 0.7000 0.1709 0.0084 0.0001; bound: 0.7000 0.7000 0.6796 0.1564
+B3 E|x_cert - x_learn| at t = 1, 5, 20, 50: 0.7000 0.8032 0.0335 0.0005; bound: 0.7000 1.6139 1.3880 0.2471
+   discounted gap (delta = 0.95, H = 60): 5.8419; closed-form bound 32.6586
+B2 subjective reversal hazard q10 = 0.01: long-run doubt E(1-p_t), t in 150..199: 0.0647; best floor of the bound over theta: 0.8316
+B2 subjective reversal hazard q10 = 0.05: long-run doubt E(1-p_t), t in 150..199: 0.1866; best floor of the bound over theta: 6.5096
+B4 L(1-p0) = wbar (trap): paths on which the belief ever moved: 0 of 20000; mean belief at the end 0.5000; mean gap 2.5000 (limit in the trap L(1-p0)/(1-r) = 2.5000)
+B4 L(1-p0) = 0.3 wbar (no trap): paths on which the belief ever moved: 19999 of 20000; mean belief at the end 0.6414; mean gap 0.5395 (limit in the trap L(1-p0)/(1-r) = 0.7500)
+B5 r = 0.90, exogenous signal: E(1-p_t) at t = 79 is 5.23e-06; mean gap at t = 80 is 0.0031
+B5 r = 1.00, exogenous signal: E(1-p_t) at t = 79 is 1.08e-06; mean gap at t = 80 is 3.7214
+B5 r = 1.05, exogenous signal: E(1-p_t) at t = 79 is 1.04e-05; mean gap at t = 80 is 137.5466
+ALL CHECKS PASSED

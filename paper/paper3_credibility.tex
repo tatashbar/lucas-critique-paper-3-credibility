@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\emergencystretch=3em
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pinit}{p_{\mathrm{init}}}
+\newcommand{\Fb}{\mathcal{F}}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique,\\ Paper 3:
+Bounds on the speed and cost of acquiring credibility}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, 30 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper 3: Bounds on the speed and cost of acquiring credibility}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A policy rule is changed for good, but the public at first gives the new rule a probability below
+one and learns from the instrument, whose informativeness depends on the state of the economy, which
+in turn depends on the public's beliefs. We bound the distance between this learning transition and
+the path on which the new rule is believed at once, for the same shocks. The public is an
+anticipated-utility Bayesian choosing between two known rules, and the tools are classical: the
+Chernoff bound for Bayesian discrimination, its adversarial form, and a coupling argument. What is
+offered is bounds where the literature computes examples. (1) Expected doubt decays geometrically
+at an explicit rate; if the state receives Gaussian shocks of variance $s^{2}$ in the direction in
+which the two rules differ, the rate holds for every non-anticipating feedback from beliefs to the
+conditional mean of the state. (2) Within that class of feedback the rate cannot be improved: the
+moment bound holds with equality at every date when the expected state sits where the two rules
+agree, and the exact worst-case speed is $\tfrac12\log(1+s^{2}/(4\sigma^{2}))$ per period. Outside
+the class the worst case is no learning at all: if the rules agree on a region and doubt keeps the
+state inside it, the belief never moves. (3) If the state map is a contraction of modulus $r$ and
+has sensitivity $L$ to beliefs, the expected gap and its discounted sum have closed-form bounds.
+(4) An intervention under an unchanged rule moves beliefs by at most a bound in its sum of squared
+deviations relative to policy noise, uniformly over the alternative rule the public may entertain.
+A final section gives sharp bounds on what carries over to a new rule when only a limit on the
+sensitivity of outcomes to beliefs is known. In examples the bounds are loose by a factor of five to
+twenty. The results have not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+A change of policy rule works fully only when it is believed. Leeper and Zha (2003) call an
+intervention modest when it does not move beliefs about the regime; estimated models with regime
+learning (Schorfheide 2005; Bianchi and Melosi 2016) show numerically that learning delays the
+effects of a change. This paper asks for bounds: how far is the learning transition from the path
+of instant credibility, and how fast does the difference disappear, when the informativeness of
+policy depends on a state that beliefs feed back on?
+
+The setting has two known rules, Gaussian policy noise and a Bayesian public. The answer has two
+parts: a rate at which doubt disappears, and a coupling that turns the rate into a bound on the
+gap between the two paths. Section~\ref{sec:known} separates what is known from what is added.
+Sections~\ref{sec:setting} to~\ref{sec:worst} give the results, Section~\ref{sec:fl} a
+forward-looking example, Section~\ref{sec:example} numbers, Section~\ref{sec:transport} bounds on
+what carries over to a new rule, Section~\ref{sec:programs} the programs, Section~\ref{sec:not}
+what is not established.
+
+\section{What is known and what is added}\label{sec:known}
+
+\paragraph{Known.}
+\begin{itemize}
+\item \emph{Rates of Bayesian discrimination.} The Chernoff bound on posterior odds and the exact
+rate for a fixed pair of distributions; in economics the efficiency index of Moscarini and Smith
+(2002), the minimum of the Hellinger transform, for exogenous i.i.d.\ signals. Against an adaptive
+adversary who chooses the pair of distributions in each round from two closed convex sets on a
+finite domain, the exponent of the symmetric error is the minimum of the Chernoff distance over the
+sets (Brandao, Harrow, Lee and Peres 2020, Theorem 7, ``Adversarial Chernoff's theorem''); for a
+tester who controls the observations it is the maximum over controls (Nitinawarat, Atia and
+Veeravalli 2013).
+\item \emph{Incomplete learning.} Easley and Kiefer (1988) call a belief invariant if at the action
+it induces all parameter values in its support give the same law of the observation; such a
+belief is a fixed point of the Bayes map (their Lemma 2), and limit beliefs need not be the truth;
+their example follows McLennan (1984), which was not read. Self-confirming equilibria (Fudenberg and
+Levine 2009) are related in spirit.
+\item \emph{Regime learning in estimated models.} Schorfheide (2005): switches of the inflation
+target and a public that infers the regime by Bayes' rule; shocks of up to two standard deviations
+``essentially do not trigger the Bayesian learning mechanism''. Bianchi and Melosi (2016): fully rational
+agents learn which of several exogenous regimes is in place from the time spent in an observable
+block of regimes. Neither states a
+learning rate, a bound on the gap to the full-information path, or a worst case, and in both the
+signal about the regime is exogenous.
+\item \emph{Modest interventions.} Leeper and Zha (2003) give a diagnostic: an intervention is
+modest if its direct effects are small against two standard deviations of their historical
+variation; a large value is, in their words, ``a necessary but not sufficient condition for the
+Lucas critique to bite''.
+\item \emph{Transport with a deterministic mediator.} If a mediator is a deterministic function of
+the covariates, its effect is not identified, by lack of overlap; randomisation or functional form
+restores identification (Mendler-D\"unner, Ding and Wang 2022, Propositions 3 to 6, for
+predictions that influence outcomes).
+\item The coupling estimate for two paths driven by the same shocks is standard.
+\end{itemize}
+
+\paragraph{Added, to our knowledge.}
+\begin{itemize}
+\item An explicit bound, per period and discounted, on the distance between the learning
+transition and the path of instant credibility (Theorems~\ref{thm:doubt} and~\ref{thm:gap}).
+\item A learning rate that holds for every feedback from beliefs to the conditional mean of the
+state (Theorem~\ref{thm:doubt}(c)), and its exactness with a closed form
+(Theorem~\ref{thm:worst}); this is an application of the adversarial Chernoff principle, in which
+the ``adversary'' is the feedback, the observations are Gaussian, the object is a posterior and
+the state has dynamics.
+\item An inequality version of a modest intervention (Theorem~\ref{thm:modest},
+Proposition~\ref{prop:holder}); a different measure from that of Leeper and Zha, for the belief
+channel; it does not reproduce their finding on persistent interventions.
+\item A trap with its threshold and the limit of the gap (Theorem~\ref{thm:need}(a)): an example
+of incomplete learning in the sense of Easley and Kiefer's invariant beliefs, not an instance of
+their theorems, which are for one optimising decision maker without state dynamics.
+\item Sharp bounds on a new-rule outcome under a limit on belief sensitivity
+(Theorem~\ref{thm:lip}), a small addition to Mendler-D\"unner, Ding and Wang (2022).
+\end{itemize}
+
+\paragraph{How the sources were read.} Easley and Kiefer (1988) in full. In part, the passages on
+learning, rates and interventions being read and the rest searched by keyword: Schorfheide (2005),
+Bianchi and Melosi (draft of February 2015 of the 2016 article), Fudenberg and Levine (2009,
+Sections 1 to 5), Evans and Ramey (2006), Leeper and Zha (2003), Moscarini and Smith (2002, abstract
+and the definition of the efficiency index). Brandao, Harrow, Lee and Peres: abstract, introduction
+and the statement of Theorem 7 in the arXiv version. Mendler-D\"unner, Ding and Wang: abstract and
+Sections 1 to 3.2, the later propositions through a summary. Nitinawarat, Atia and Veeravalli (2013):
+abstract only. Section~\ref{sec:not} lists what was not
+read.
+
+\section{Setting}\label{sec:setting}
+
+Notation follows Paper 1 of this series (\emph{When the policy instrument is also a signal};
+Atashbar 2026):
+$x_t$ state, $u_t$ instrument, $\varepsilon_t$ policy shock, $p_t$ public belief.
+
+\begin{itemize}
+\item \emph{Rules.} Old rule $\pi_0$, new rule $\pi_1$; $d(x)=\pi_1(x)-\pi_0(x)$. From date 0 the
+instrument is $u_t=\pi_1(x_t)+\varepsilon_t$, $\varepsilon_t\sim N(0,\sigma^{2})$ i.i.d. The
+data-generating regime is the new rule forever.
+\item \emph{Subjective model.} The public believes that the regime is a Markov chain on $\{0,1\}$
+with $\Prob(1\to0)=q_{10}$, $\Prob(0\to1)=q_{01}$, both in $[0,1)$; $q_{10}=q_{01}=0$ is the belief
+that whichever rule is in force is permanent. Before seeing $u_0$ it gives the new rule the initial
+probability $\pinit\in(0,1)$. It knows both rules and $\sigma$ and observes $x_t$ and $u_t$. $p_t$ is
+the posterior probability of the new rule after $u_t$; $o_t=(1-p_t)/p_t$ are the posterior odds
+against it and $o^{-}=(1-\pinit)/\pinit$ the initial odds.
+\item \emph{State.} With private behaviour $a_t=b(x_t,p_t)$ and a transition
+$x_{t+1}=T(x_t,a_t,u_t,w_{t+1})$, write $x_{t+1}=G(x_t,p_t,\varepsilon_t,w_{t+1})$ with
+$G(x,p,e,w)=T(x,b(x,p),\pi_1(x)+e,w)$; $w$ is i.i.d.\ and independent of $\varepsilon$. The transition
+depends on the regime only through the instrument, and the public knows this; otherwise the state
+itself would carry information about the regime. $x_0$ is given.
+\item \emph{Counterfactual.} $x^{c}_{t+1}=G(x^{c}_t,1,\varepsilon_t,w_{t+1})$, $x^{c}_0=x_0$: the
+same rule and shocks, belief one.
+\item \emph{Targets.} $e_t=\E|x_t-x^{c}_t|$ and $\Delta_H=\sum_{t=0}^{H}\delta^{t}\E[x_t-x^{c}_t]$.
+\end{itemize}
+
+Assumptions, used where stated:
+\begin{itemize}
+\item[(S)] $|G(x,p,e,w)-G(x',p,e,w)|\le r|x-x'|$ with $r<1$;
+\item[(L)] $|G(x,p,e,w)-G(x,1,e,w)|\le L(1-p)$;
+\item[(E$_\theta$)] there is $\rho_\theta<1$ with
+$\E\bigl[\exp\bigl(-\theta(1-\theta)d(x_{t+1})^{2}/(2\sigma^{2})\bigr)\mid\text{history to }t\bigr]\le\rho_\theta$
+for all $t$ and histories.
+\end{itemize}
+
+\section{Benchmark and three lemmas}
+
+\begin{proposition}[known]\label{prop:bench}
+If $q_{10}=q_{01}=0$, then
+$\log\frac{p_t}{1-p_t}=\log\frac{\pinit}{1-\pinit}+\sum_{j=0}^{t}\log\frac{f_1(u_j\mid x_j)}{f_0(u_j\mid x_j)}$,
+where $f_i(\cdot\mid x)$ is the $N(\pi_i(x),\sigma^{2})$ density. Under (S) and (L),
+$e_{t+1}\le re_t+L\,\E(1-p_t)$ and $e_0=0$.
+\end{proposition}
+
+\begin{proof}
+Bayes' rule in odds form, one observation at a time; $x_j$ is known when $u_j$ is observed and its
+law given the past is the same under both hypotheses, so only the densities of $u_j$ enter. For the
+second statement, $|x_{t+1}-x^{c}_{t+1}|\le|G(x_t,p_t,\cdot)-G(x^{c}_t,p_t,\cdot)|+|G(x^{c}_t,p_t,\cdot)-G(x^{c}_t,1,\cdot)|
+\le r|x_t-x^{c}_t|+L(1-p_t)$.
+\end{proof}
+
+Let $\Lambda_t=f_0(u_t\mid x_t)/f_1(u_t\mid x_t)$, so that without switching $o_t=o_{t-1}\Lambda_t$.
+
+\begin{lemma}\label{lem:lr}
+Under the true regime $\Lambda_t=\exp(-(2\varepsilon_td_t+d_t^{2})/(2\sigma^{2}))$ with $d_t=d(x_t)$,
+and for every real $\theta$, $\E[\Lambda_t^{\theta}\mid x_t,\text{past}]=\exp(-\theta(1-\theta)d_t^{2}/(2\sigma^{2}))$.
+In general, for predictive densities $f_0,f_1$ of the new observation,
+$\E[\Lambda^{\theta}\mid\text{history}]=\int f_0^{\theta}f_1^{1-\theta}$, the affinity of order
+$\theta$; for normal densities with means $\mu_0,\mu_1$ and standard deviations $s_0,s_1$ it equals
+\[
+\frac{s_0^{1-\theta}s_1^{\theta}}{\sqrt{\theta s_1^{2}+(1-\theta)s_0^{2}}}\,
+\exp\Bigl(-\frac{\theta(1-\theta)(\mu_0-\mu_1)^{2}}{2(\theta s_1^{2}+(1-\theta)s_0^{2})}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+$(u-\pi_0)^{2}-(u-\pi_1)^{2}=(\varepsilon+d)^{2}-\varepsilon^{2}$, and
+$\E\exp(-\theta\varepsilon d/\sigma^{2})=\exp(\theta^{2}d^{2}/(2\sigma^{2}))$. The general statement is
+the definition; the normal case is a Gaussian integral.
+\end{proof}
+
+\begin{lemma}\label{lem:gauss}
+If $X\sim N(\mu,s^{2})$ and $c>0$, then
+$\E\exp(-cX^{2})=(1+2cs^{2})^{-1/2}\exp(-c\mu^{2}/(1+2cs^{2}))\le(1+2cs^{2})^{-1/2}$, with equality iff
+$\mu=0$.
+\end{lemma}
+
+\begin{lemma}\label{lem:pred}
+With subjective switching, $o_{t+1}\le\Lambda_{t+1}(ao_t+h)$ with $a=(1-q_{01})/(1-q_{10})$,
+$h=q_{10}/(1-q_{10})$, with equality when $q_{10}=q_{01}=0$; and $(ao+h)^{\theta}\le a^{\theta}o^{\theta}+h^{\theta}$
+for $\theta\in(0,1]$.
+\end{lemma}
+
+\begin{proof}
+The predicted probability is $\bar p=p_t(1-q_{10})+(1-p_t)q_{01}$, so the predicted odds are
+$((1-p_t)(1-q_{01})+p_tq_{10})/\bar p\le((1-p_t)(1-q_{01})+p_tq_{10})/(p_t(1-q_{10}))=ao_t+h$; the
+update multiplies the odds by $\Lambda_{t+1}$. A power with exponent at most one is subadditive.
+\end{proof}
+
+\section{How fast doubt disappears}
+
+\begin{theorem}\label{thm:doubt}
+Let $\theta\in(0,1)$ and assume (E$_\theta$). Then for all $t\ge0$
+\[
+\E(1-p_t)\le\E[o_t^{\theta}]\le(\rho_\theta a^{\theta})^{t}(o^{-})^{\theta}+\rho_\theta h^{\theta}\sum_{k=0}^{t-1}(\rho_\theta a^{\theta})^{k}.
+\]
+\begin{itemize}
+\item[(a)] If the public believes the change permanent:
+$\E(1-p_t)\le\min\{1-\pinit,\,(o^{-})^{\theta}\rho_\theta^{t}\}$.
+\item[(b)] If $\rho_\theta a^{\theta}<1$:
+$\E(1-p_t)\le(\rho_\theta a^{\theta})^{t}(o^{-})^{\theta}+\rho_\theta h^{\theta}/(1-\rho_\theta a^{\theta})$. The
+last term is of order $q_{10}^{\theta}$, which for small hazards is not the true order of long-run
+doubt, and the statement is empty when $\rho_\theta a^{\theta}\ge1$.
+\item[(c)] (E$_\theta$) holds in each of these cases:
+ (i) $|d(x)|\ge d_{\min}>0$: $\rho_\theta=\exp(-\theta(1-\theta)d_{\min}^{2}/(2\sigma^{2}))$;
+ (ii) $d(x)=d_0+D^{\top}x$ and $x_{t+1}=m_t+w_{t+1}$ with $w_{t+1}\sim N(0,\Sigma_w)$ independent of the
+ history and $m_t$ any Borel function of the history to $t$ (beliefs included):
+ $\rho_\theta=(1+\theta(1-\theta)s^{2}/\sigma^{2})^{-1/2}$ with $s^{2}=D^{\top}\Sigma_wD>0$. What is used is
+ that the feedback cannot change the variance of the state shock and that $d$ is affine.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+$1-p=o/(1+o)\le\min(1,o)\le o^{\theta}$. By Lemma~\ref{lem:pred},
+$o_{t+1}^{\theta}\le\Lambda_{t+1}^{\theta}(a^{\theta}o_t^{\theta}+h^{\theta})$. Condition first on the history to
+$t$ and $x_{t+1}$: by Lemma~\ref{lem:lr} the factor $\Lambda_{t+1}^{\theta}$ has conditional mean
+$\exp(-\theta(1-\theta)d(x_{t+1})^{2}/(2\sigma^{2}))$; then on the history to $t$: by (E$_\theta$) this is at
+most $\rho_\theta$. So $\E o_{t+1}^{\theta}\le\rho_\theta(a^{\theta}\E o_t^{\theta}+h^{\theta})$. At $t=0$,
+$o_0=o^{-}\Lambda_0$ and $\E\Lambda_0^{\theta}\le1$. Iterate. (a): $a=1$, $h=0$; moreover $o_t$ is a
+martingale and $p=1/(1+o)$ is convex in $o$, so $\E p_t\ge\pinit$. (c)(i) is immediate; (c)(ii) is
+Lemma~\ref{lem:gauss} with $X=d_0+D^{\top}x_{t+1}$ and $c=\theta(1-\theta)/(2\sigma^{2})$.
+\end{proof}
+
+In (c)(ii) the excitation comes from the shocks to the economy: every period the state is moved,
+with a Gaussian shock, in a direction in which the rules prescribe different policy.
+$\theta=1/2$ gives the smallest $\rho_\theta$.
+
+\section{The distance to the path of instant credibility}
+
+\begin{theorem}\label{thm:gap}
+Assume (S), (L). Then $e_t\le L\sum_{j=0}^{t-1}r^{t-1-j}\E(1-p_j)$ and
+$|\Delta_H|\le\sum_{t=1}^{H}\delta^{t}e_t$. If $\E(1-p_j)\le C\kappa^{j}+\Phi$ for all $j$ with $\kappa<1$
+(Theorem~\ref{thm:doubt} gives $C=(o^{-})^{\theta}$, $\kappa=\rho_\theta a^{\theta}$,
+$\Phi=\rho_\theta h^{\theta}/(1-\rho_\theta a^{\theta})$), then for $0<\delta<1$ and every $H$
+\[
+|\Delta_H|\le L\delta\Bigl(\frac{C}{(1-\delta r)(1-\delta\kappa)}+\frac{\Phi}{(1-\delta r)(1-\delta)}\Bigr).
+\]
+When the public believes the change permanent, $\Phi=0$ and $\sum_te_t\le LC/((1-r)(1-\kappa))$.
+\end{theorem}
+
+\begin{proof}
+Iterate Proposition~\ref{prop:bench}; then
+$\sum_{t\ge1}\delta^{t}\sum_{j<t}r^{t-1-j}\kappa^{j}=\delta\sum_j(\delta\kappa)^{j}\sum_{k\ge0}(\delta r)^{k}$.
+\end{proof}
+
+\section{Both assumptions are needed}
+
+\begin{theorem}\label{thm:need}
+\begin{itemize}
+\item[(a)] (A trap.) Scalar state, $d(x)=D\max(x,0)$ (the rules agree for $x\le0$),
+$x_{t+1}=rx_t-L(1-p_t)+w_{t+1}$ with $0\le r<1$, $|w_t|\le\bar w$, permanent beliefs, $x_0\le0$. If
+$L(1-\pinit)\ge\bar w$, then $x_t\le0$ and $p_t=\pinit$ for all $t$, almost surely, and
+$x^{c}_t-x_t=L(1-\pinit)(1-r^{t})/(1-r)$, which converges to $L(1-\pinit)/(1-r)$; the first
+inequality of Theorem~\ref{thm:gap} is attained. If $L(1-\pinit)<\bar w$ and $w$ has full
+support on $[-\bar w,\bar w]$, the state exceeds zero with positive probability and the belief then
+moves; when $L\ge\bar w$ it can still fall to a level at which it is absorbed in the trap. The cause
+of the trap is the region where the rules agree; the bounded shocks only keep the state inside it.
+\item[(b)] (Instability.) Let beliefs be permanent, $d$ constant and
+$x_{t+1}=rx_t-L(1-p_t)+w_{t+1}$ with $r\ge1$. Then $\E(1-p_t)\to0$ exponentially, while
+$x^{c}_t-x_t\ge Lr^{t-1}(1-p_0)$; the gap does not tend to zero.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) Induction: if $x_t\le0$ then $d(x_t)=0$, the two densities coincide, $p_t=p_{t-1}$, and
+$x_{t+1}\le-L(1-\pinit)+\bar w\le0$. Subtract the two state equations. If $L(1-\pinit)<\bar w$, the
+supremum of the support of $x_t$ increases to $(\bar w-L(1-\pinit))/(1-r)>0$ as long as the belief has
+not moved. (b) $x^{c}_t-x_t=L\sum_{j<t}r^{t-1-j}(1-p_j)\ge Lr^{t-1}(1-p_0)$.
+\end{proof}
+
+\begin{proposition}[constant difference, permanent beliefs]\label{prop:const}
+If $d(x)=d$ is constant, then for all $t\ge1$
+\[
+\tfrac12\,\Phi_N\Bigl(\frac{\log o^{-}-td^{2}/(2\sigma^{2})}{\sqrt t\,|d|/\sigma}\Bigr)\le\E(1-p_{t-1})\le\sqrt{o^{-}}\exp\bigl(-td^{2}/(8\sigma^{2})\bigr),
+\]
+with $\Phi_N$ the standard normal distribution function; both sides decay at the exponential rate
+$d^{2}/(8\sigma^{2})$ per period.
+\end{proposition}
+
+\begin{proof}
+After $t$ observations $\log o=\log o^{-}-Z$ with $Z\sim N(td^{2}/(2\sigma^{2}),td^{2}/\sigma^{2})$ by
+Lemma~\ref{lem:lr}; $1-p\ge1/2$ when $o\ge1$. The upper bound is Theorem~\ref{thm:doubt} with
+$\theta=1/2$. The Gaussian tail has exponent $-td^{2}/(8\sigma^{2})$.
+\end{proof}
+
+\section{A quantitative version of a modest intervention}
+
+Now the old rule stays in force and the policymaker adds deviations: $u_t=\pi_0(x_t)+v_t+\varepsilon_t$.
+The public does not know of the intervention; it entertains that the rule may have changed to
+$\pi_1=\pi_0+d(x)$ (initial probability $\pinit$, odds $\omega=\pinit/(1-\pinit)$), believes either rule
+permanent, and updates by Bayes' rule. Let $I_t=\sum_{j\le t}v_j^{2}$ be the energy of the intervention
+and $x^{0}$ the path with belief zero (the prediction of a model with fixed old-regime decision
+rules), with the same shocks and the same deviations.
+
+\begin{theorem}\label{thm:modest}
+Let the deviations $v_0,v_1,\dots$ be deterministic (fixed in advance). For every $\theta\in(0,1)$,
+every alternative $d(\cdot)$ and every feedback from beliefs to the state,
+\[
+\E p_t\le\omega^{\theta}\exp\Bigl(\frac{\theta I_t}{2\sigma^{2}(1-\theta)}\Bigr).
+\]
+If $I_t\le\bar I$ for all $t$ and the state map satisfies (S) and $|G(x,p,\cdot)-G(x,0,\cdot)|\le Lp$, then
+$\E|x_t-x^{0}_t|\le\frac{L}{1-r}\,\omega^{\theta}\exp(\theta\bar I/(2\sigma^{2}(1-\theta)))$ for all $t$. Hence
+the intervention changes outcomes by at most $\eta$ relative to the fixed-decision-rule prediction
+whenever, for some $\theta$,
+\[
+\frac{\bar I}{\sigma^{2}}\le\frac{2(1-\theta)}{\theta}\log\frac{\eta(1-r)}{L\omega^{\theta}} .
+\]
+Deviations that depend on the history are not covered: the iteration of the bound then fails as
+written, and the two paths would not receive the same deviations.
+\end{theorem}
+
+\begin{proof}
+$f_1/f_0=\exp((2(v+\varepsilon)d-d^{2})/(2\sigma^{2}))$, so given the history and $x_t$,
+$\E(f_1/f_0)^{\theta}=\exp(\theta d(2v-(1-\theta)d)/(2\sigma^{2}))\le\exp(\theta v^{2}/(2\sigma^{2}(1-\theta)))$,
+the maximum over $d$ being at $d=v/(1-\theta)$. $p\le(p/(1-p))^{\theta}$. Since the $v_j$ are constants
+the bound iterates. Then couple as in Theorem~\ref{thm:gap}; both paths receive the same $v_t$.
+\end{proof}
+
+\begin{proposition}[the worst alternative]\label{prop:holder}
+Let the true density of the instrument be $N(\pi_0+v,\sigma^{2})$ and $f_0=N(\pi_0,\sigma^{2})$. For
+every probability density $f_1$, $\E[(f_1/f_0)^{\theta}]\le\exp(\theta v^{2}/(2\sigma^{2}(1-\theta)))$, with
+equality for $f_1=N(\pi_0+v/(1-\theta),\sigma^{2})$. So the bound of Theorem~\ref{thm:modest} holds
+whatever the form of the alternative rule the public entertains (another shift, another variance,
+another shape), as long as the state transition does not depend on the regime.
+\end{proposition}
+
+\begin{proof}
+$\E[(f_1/f_0)^{\theta}]=\int f_1^{\theta}g$ with $g=f_0^{-\theta}f_{\mathrm{true}}$. By H\"older's inequality
+with exponents $1/\theta$ and $1/(1-\theta)$ this is at most $(\int g^{1/(1-\theta)})^{1-\theta}$. With
+$\pi_0=0$, $(1-\theta)u^{2}-2uv+v^{2}=(1-\theta)(u-v/(1-\theta))^{2}-\theta v^{2}/(1-\theta)$, so
+$g^{1/(1-\theta)}$ is the $N(v/(1-\theta),\sigma^{2})$ density times
+$\exp(\theta v^{2}/(2\sigma^{2}(1-\theta)^{2}))$, and the bound follows; equality in H\"older's inequality
+holds when $f_1$ is proportional to $g^{1/(1-\theta)}$.
+\end{proof}
+
+Whether an intervention is modest is governed by its sum of squares relative to the variance of
+ordinary policy shocks and by the prior odds of a regime change. This is an inequality for the
+belief channel; the statistic of Leeper and Zha is a diagnostic for direct effects. Because it is a
+worst case over alternatives and depends on the sum of squares, it does not reproduce their
+finding that a small persistent intervention is more destabilising than a large brief one of the
+same cumulative size.
+
+\section{The exact worst-case speed}\label{sec:worst}
+
+Class $\Fb$: permanent beliefs; $d(x)=d_0+D^{\top}x$; $x_{t+1}=m_t+w_{t+1}$ with $w\sim N(0,\Sigma_w)$
+i.i.d., $s^{2}=D^{\top}\Sigma_wD>0$, and $m_t$ any Borel function of the history to $t$. A feedback is
+\emph{hiding} if $d_0+D^{\top}m_t=0$ for all $t$: the expected state is always where the two rules
+prescribe the same policy. A constant $m$ with $D^{\top}m=-d_0$ is an example, so the worst case
+below is not a clever response to beliefs.
+
+\begin{theorem}\label{thm:worst}
+\begin{itemize}
+\item[(a)] For every feedback in $\Fb$, every $\theta\in(0,1)$ and every $t$,
+$\E[o_t^{\theta}]\le(o^{-})^{\theta}A_0\rho_\theta^{t}$ with
+$A_0=\exp(-\theta(1-\theta)d(x_0)^{2}/(2\sigma^{2}))$ and
+$\rho_\theta=(1+\theta(1-\theta)s^{2}/\sigma^{2})^{-1/2}$; for a hiding feedback this holds with equality at
+every date.
+\item[(b)] For every feedback in $\Fb$,
+$\limsup_t\frac1t\log\E(1-p_t)\le\log\rho_{1/2}=-\tfrac12\log(1+s^{2}/(4\sigma^{2}))$. For a hiding
+feedback the limit exists and equals $\log\rho_{1/2}$. So within $\Fb$ the worst-case exponential
+speed at which doubt disappears is exactly $\tfrac12\log(1+s^{2}/(4\sigma^{2}))$ per period. Outside
+$\Fb$ (a region where the rules agree, as in Theorem~\ref{thm:need}(a); a shock variance the
+feedback can shrink; a difference that is not affine) the worst case can be no learning at all.
+\item[(c)] Consider an economy with state $(x^{1},x^{2})$ in which the gap moves in the first
+coordinate, $x^{1}_{t+1}=rx^{1}_t-L(1-p_t)+w^{1}_{t+1}$ with $0\le r<1$, and the rules differ in their
+response to the second, $d=Dx^{2}$, with $x^{2}_{t+1}=w^{2}_{t+1}$ serially independent Gaussian. This
+economy is in $\Fb$ and its feedback is hiding. In it
+$\E(x^{1,c}_t-x^{1}_t)\ge L\max\{\E(1-p_{t-1}),\,r^{t-1}(1-\E p_0)\}$, so the expected gap decays at
+exactly the rate $\max(r,\rho_{1/2})$. The factor $1/(1-r)$ of Theorem~\ref{thm:gap} is attained in
+the trap of Theorem~\ref{thm:need}(a).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) The inequality is Theorem~\ref{thm:doubt} with (c)(ii). With permanent beliefs
+$o_{t+1}=o_t\Lambda_{t+1}$ exactly. Under a hiding feedback $d(x_{t+1})=D^{\top}w_{t+1}$ is $N(0,s^{2})$
+given the history, so Lemma~\ref{lem:gauss} holds with equality and
+$\E[\Lambda_{t+1}^{\theta}\mid\text{history}]=\rho_\theta$; and $\E o_0^{\theta}=(o^{-})^{\theta}A_0$ because
+$x_0$ is given.
+
+(b) The upper bound is (a) with $\theta=1/2$. For the lower bound let the feedback be hiding. The
+increments $Z_j=(2\varepsilon_jd_j+d_j^{2})/(2\sigma^{2})$ of $-\log o$ are i.i.d.\ for $j\ge1$
+($d_j=D^{\top}w_j$ is independent of the past and of $\varepsilon_j$), and
+$\psi(\theta)=\E e^{-\theta Z}=(1+\theta(1-\theta)s^{2}/\sigma^{2})^{-1/2}$ is finite on an open interval
+containing $[0,1]$ and minimal at $\theta=1/2$. Let $S_t=\sum_{j=1}^{t}Z_j$ and let $Q$ be the law
+under which the $Z_j$ are i.i.d.\ with density $e^{-Z/2}/\psi(1/2)$ relative to the original law.
+Under $Q$, $Z$ has mean $-\psi'(1/2)/\psi(1/2)=0$ and a finite positive variance $\varsigma^{2}$. For
+real $a$ and $K>0$,
+\[
+\Prob(S_t\le a)=\psi(\tfrac12)^{t}\,\E_Q\bigl[e^{S_t/2}1\{S_t\le a\}\bigr]\ge
+\rho_{1/2}^{\,t}\,e^{(a-K\sqrt t)/2}\,Q\bigl(a-K\sqrt t\le S_t\le a\bigr),
+\]
+and by the central limit theorem the last probability tends to
+$\Phi_N(0)-\Phi_N(-K/\varsigma)>0$. Now $1-p_t\ge1/2$ on the event $o_t\ge1$, that is
+$Z_0+S_t\le\log o^{-}$, and $Z_0$ (a function of $\varepsilon_0$, as $x_0$ is given) is independent of
+$S_t$; choose $a'$ with $\Prob(Z_0\le a')>0$. Then
+$\E(1-p_t)\ge\tfrac12\Prob(Z_0\le a')\Prob(S_t\le\log o^{-}-a')\ge c\,\rho_{1/2}^{\,t}e^{-K\sqrt t/2}$ for
+large $t$, which gives the rate.
+
+(c) $m_t=(rx^{1}_t-L(1-p_t),0)$ and $d_0+D^{\top}m_t=0$. The gap is
+$L\sum_{j<t}r^{t-1-j}(1-p_j)$, all terms nonnegative; keep the last one, or the first one. The upper
+bound of Theorem~\ref{thm:gap} gives the rate $\max(r,\rho_{1/2})$.
+\end{proof}
+
+Theorem~\ref{thm:worst} is an application of the adversarial form of Chernoff's theorem (Brandao,
+Harrow, Lee and Peres 2020, Theorem 7): against an adaptive adversary the exponent is the minimum
+of the Chernoff distance over its choices, and adaptivity does not help. Here the choices are the
+conditional means of the state, the Chernoff distance of the two predictive laws of
+$(x_{t+1},u_{t+1})$ is smallest where $d_0+D^{\top}m=0$, and the result is obtained directly, with
+a closed form and for a posterior probability. The looseness seen in examples
+(Section~\ref{sec:example}) belongs to economies whose feedback does not hide the rule change, and
+to the constant $(o^{-})^{\theta}$, not to the rate.
+
+\section{A forward-looking example}\label{sec:fl}
+
+Real rate $x_t=ax_{t-1}+\eta_t$, observed. Fisher equation $i_t=x_t+\hat\E_t\pi_{t+1}$. New rule
+$i_t=\phi_1\pi_t+\varepsilon_t$, doubted old rule $\phi_0\pi_t+\varepsilon_t$,
+$\phi_0,\phi_1>1>a\ge0$. If the rule were known to be $\phi_r$, the rational-expectations solution
+is $\pi_t=x_t/(\phi_r-a)-\varepsilon_t/\phi_r$ and $\E_t\pi_{t+1}=ax_t\vartheta_r$,
+$\vartheta_r=1/(\phi_r-a)$. The public is an anticipated-utility Bayesian (Kreps 1998; Cogley and
+Sargent 2008): its forecast is the belief-weighted average of the two regime forecasts,
+$\hat\E_t\pi_{t+1}=ax_t(p_{t-1}\vartheta_1+(1-p_{t-1})\vartheta_0)$, with the belief held before
+date $t$; it does not internalise its own future learning. The fully rational equilibrium with
+learning is a nonlinear fixed point and is not solved here.
+
+Then $i_t$ is known before $\pi_t$, $\pi_t=(i_t-\varepsilon_t)/\phi_1$, and the public's predictive
+density of $\pi_t$ under rule $r$ is $N(i_t/\phi_r,\sigma^{2}/\phi_r^{2})$. By substitution:
+\begin{itemize}
+\item Excitation holds with no condition on the state, because the two predictive densities have
+different variances: by Lemma~\ref{lem:lr},
+$\rho_\theta=\phi_0^{-(1-\theta)}\phi_1^{-\theta}/\sqrt{\theta/\phi_1^{2}+(1-\theta)/\phi_0^{2}}<1$
+($\rho_{1/2}=\sqrt{2\phi_0\phi_1/(\phi_0^{2}+\phi_1^{2})}$), and
+$\E(1-p_t)\le\min\{1-\pinit,(o^{-})^{\theta}\rho_\theta^{t+1}\}$.
+\item The gap is $\pi_t-\pi^{c}_t=ax_t(\vartheta_0-\vartheta_1)(1-p_{t-1})/\phi_1$ on every path.
+There is no endogenous state ($r=0$) and the belief sensitivity is $\bar L|x_t|$ with
+$\bar L=a|\vartheta_0-\vartheta_1|/\phi_1$, not a constant.
+\item By the Cauchy--Schwarz inequality and $(1-p)^{2}\le1-p$:
+$\E|\pi_t-\pi^{c}_t|\le\bar L\,\mathrm{sd}(x)\sqrt{\E(1-p_{t-1})}\le\bar L\,\mathrm{sd}(x)(o^{-})^{\theta/2}\rho_\theta^{t/2}$,
+and the discounted sum of $\E|\pi_t-\pi^{c}_t|$ is at most
+$\bar L\,\mathrm{sd}(x)(o^{-})^{\theta/2}/(1-\delta\rho_\theta^{1/2})$.
+\end{itemize}
+
+\section{Numbers}\label{sec:example}
+
+All numbers are from the saved outputs of the programs (synthetic data, seed 20261130).
+
+\emph{Linear feedback model.} $x_{t+1}=0.9x_t-0.2u_t-(1-p_t)+w_{t+1}$, new rule $u=1.5x+\varepsilon$,
+doubted old rule $0.5x$, $\sigma=1$, $\Var(w)=0.49$, $\pinit=0.3$: $r=0.6$, $L=1$, $s^{2}=0.49$,
+$\rho_{1/2}=0.944$. Expected doubt at $t=0,5,20,50$: simulated $0.700,0.171,0.008,0.0001$; bound
+$0.700,0.700,0.481,0.085$. $\E|x^{c}-x|$ at $t=1,5,20,50$: simulated $0.700,0.803,0.034,0.0005$; bound
+$0.700,1.614,1.388,0.247$. Discounted gap, $\delta=0.95$: simulated $5.84$; bound $32.7$. With a
+believed reversal hazard $q_{10}=0.01$: long-run doubt $0.065$ against a floor of the bound of $0.83$;
+with $q_{10}=0.05$: $0.187$ against a floor above one.
+
+\emph{Trap} ($r=0.8$, $\bar w=0.5$, $\pinit=0.5$): with $L(1-\pinit)=\bar w$ no belief moved on 20,000 paths
+in 400 periods and the mean gap is $2.5000=L(1-\pinit)/(1-r)$. With $L(1-\pinit)=0.3\bar w$ the belief
+moved on all but one path, yet its mean after 400 periods is only $0.64$.
+
+\emph{Instability}, exogenous signal: $r=0.9,1,1.05$ give a mean gap at $t=80$ of $0.003,3.72,137.5$
+while expected doubt is below $10^{-5}$.
+
+\emph{Worst case} ($s=\sigma=1$, $\rho_{1/2}=0.894$): under the hiding feedback the ratio of the
+simulated $\E[o_t^{\theta}]$ to the bound is $1.000$ to $1.001$ at $t=5,10$; the fitted slope of
+$\log\E(1-p_t)$ over $t=20,\dots,39$ is $-0.124$ against $\log\rho_{1/2}=-0.112$ (the difference is
+the factor $e^{-K\sqrt t/2}$); two other feedback rules learn faster ($-0.37$, $-0.24$); in the
+two-coordinate economy gap and doubt decay at the same fitted rate.
+
+\emph{Modest intervention} ($\pinit=0.02$, $r=0.7$, $L=1$): the bound certifies a tolerance of $0.5$
+up to an energy of $0.71\sigma^{2}$, where the simulated gap is below $0.08$; at energy $4\sigma^{2}$
+the simulated gap is $0.17$ to $0.43$ depending on the shape, against a bound of $2.44$.
+
+\emph{Forward-looking example} ($a=0.8$, $\phi_1=2$, $\phi_0=1.2$, $\sigma=0.5$, $\pinit=0.3$):
+$\rho_{1/2}=0.939$; expected doubt at $t=0,5,20$: $0.254,0.011,0.0000$ (bound $0.700,0.700,0.410$);
+discounted sum of $\E|\mathrm{gap}|$: $0.905$ against the closed-form bound $17.3$. Learning is much
+faster than the worst-case rate because the means of the two predictive densities also differ.
+
+\section{What carries over to a new rule when beliefs respond}\label{sec:transport}
+
+This section is separate from the main results. Let an outcome mechanism be invariant across rules,
+$Y=f(X,U,B,\xi)$ with mean $\mu(x,u,b)$, where under each rule $j$ the public's belief is a function
+of the observables, $B=\beta_j(X,U)$ (in Paper 1 of this series, $\beta_j(u)=K_ju$), and the
+instrument is $U=\pi_j(X)+\varepsilon$ with a positive density. From regimes $1,\dots,J$ one
+identifies $\mu_j(x,u)=\mu(x,u,\beta_j(x,u))$. The target is
+$T(x)=\E_{\mathrm{new}}[Y\mid X=x]=\int\mu(x,u,\beta_{\mathrm{new}}(x,u))\,p_{\mathrm{new}}(u\mid x)\,du$.
+
+That $T$ is not identified without restrictions when $\beta_{\mathrm{new}}$ differs from every
+historical belief map, by lack of overlap, and that randomisation or functional form restores
+identification, is known: Mendler-D\"unner, Ding and Wang (2022, Propositions 3 to 6), with
+``prediction'' in place of ``belief''. What is specific to policy rules is that the belief map is
+tied to the rule by the public's expectations and cannot be chosen separately.
+
+\begin{theorem}\label{thm:lip}
+Let the outcome be scalar and the belief real-valued (or vector-valued, with $|\cdot|$ a norm).
+Suppose $\mu(x,u,\cdot)$ is $L$-Lipschitz in $b$, the new belief map $\beta_{\mathrm{new}}$ and the new
+density $p_{\mathrm{new}}(u\mid x)$ are known, and the integrals below exist. Let $b_j=\beta_j(x,u)$, $b^{*}=\beta_{\mathrm{new}}(x,u)$,
+\[
+\underline\mu(x,u)=\max_j\bigl(\mu_j(x,u)-L|b^{*}-b_j|\bigr),\qquad
+\overline\mu(x,u)=\min_j\bigl(\mu_j(x,u)+L|b^{*}-b_j|\bigr),
+\]
+over the regimes whose support contains $x$ (assumed nonempty). The set of values of
+$\mu(x,u,b^{*})$ consistent with the data is $[\underline\mu,\overline\mu]$, and the set of values
+of $T(x)$ is $[\int\underline\mu\,p_{\mathrm{new}}(u\mid x)du,\int\overline\mu\,p_{\mathrm{new}}(u\mid x)du]$.
+With one regime its width is $2L\,\E_{\mathrm{new}}[|\beta_{\mathrm{new}}(x,U)-\beta_1(x,U)|\mid x]$. It is a
+point iff $\underline\mu=\overline\mu$ almost everywhere, in particular when the new belief is a
+historical one at almost every $u$.
+\end{theorem}
+
+\begin{proof}
+Any $L$-Lipschitz function taking the values $\mu_j$ at $b_j$ lies between the two bounds at $b^{*}$.
+Conversely $b\mapsto\max_j(\mu_j-L|b-b_j|)$ and $b\mapsto\min_j(\mu_j+L|b-b_j|)$ are $L$-Lipschitz
+and take the values $\mu_j$ at $b_j$ (McShane's extension), as do their convex combinations; adding
+$f-\mu$ to such a function gives a mechanism with the same law of the observables in every regime.
+Use the lower extension at every $(x,u)$ for the lower end, the upper one for the upper end.
+\end{proof}
+
+Two remarks. In the linear-Gaussian model of Paper 1 with one observed rule, Theorem~\ref{thm:lip}
+gives $|\mu(u,k^{*}u)-m_1u|\le L|k^{*}-k_1||u|$ for every $u$; if linearity is kept as well (so that
+the loading on beliefs is at most $L$ in absolute value), ``the new slope can be anything'' becomes
+the interval $m_1\pm L|k^{*}-k_1|$ for the slope. With the linear class in place of the Lipschitz
+class one recovers the span condition of that paper; this is because linearity pools information
+across $u$, which the pointwise bounds of Theorem~\ref{thm:lip} do not. And a survey measure of beliefs, $W=B+\nu$ with $\E[\nu\mid X,U]=0$,
+identifies the historical maps ($\beta_j(x,u)=\E_j[W\mid x,u]$) but does not shrink the set of
+Theorem~\ref{thm:lip} once the maps are known, and says nothing about $\beta_{\mathrm{new}}$, for
+which a model of how the new rule shapes beliefs is needed.
+
+\section{What the programs check}\label{sec:programs}
+
+Six Python programs (\texttt{scripts/}, with a \texttt{README} giving the commands and the expected
+last lines). Each check is an assertion.
+\begin{itemize}
+\item \texttt{checks.py}: Proposition~\ref{prop:bench} (exact), Lemmas~\ref{lem:lr}
+to~\ref{lem:pred} (30-digit quadrature; exact), the closed form of Theorem~\ref{thm:gap},
+Proposition~\ref{prop:const}; by simulation Theorems~\ref{thm:doubt}, \ref{thm:gap}, \ref{thm:need}.
+\item \texttt{minimax.py}: Theorem~\ref{thm:worst} (equality of the moment bound, the rate, other
+feedback rules, the two-coordinate economy).
+\item \texttt{modest.py}: Theorem~\ref{thm:modest} with deterministic deviations.
+\item \texttt{extra\_checks.py}: the tilted law used in the proof of Theorem~\ref{thm:worst}(b), and
+Proposition~\ref{prop:holder} against 80 other alternative densities.
+\item \texttt{forward\_looking.py}: Section~\ref{sec:fl}.
+\item \texttt{transport\_checks.py}: Theorem~\ref{thm:lip} in exact rational arithmetic.
+\end{itemize}
+The simulations use synthetic data and a fixed seed; they support the statements and prove
+nothing.
+
+\section{What is not established}\label{sec:not}
+
+\begin{itemize}
+\item \emph{Novelty.} The tools are classical and the audit is by keyword search and by reading
+the papers listed in Section~\ref{sec:known}. Not read beyond an abstract: Cogley and Sargent (2008),
+Andolfatto and Gomme (2003), Kiefer and Nyarko (1989), Naghshvar and Javidi (2013), Erceg and Levin
+(2003), Mitra, Evans and Honkapohja (2013). Not read at all: Kreps (1998), Chernoff (1952, 1959),
+McLennan (1984); the adversarial-testing paper beyond the statement of its Theorem 7, the
+controlled-sensing paper beyond its abstract.
+Not done: forward citations of Schorfheide (2005) and of Leeper and Zha (2003); the literatures on
+filter stability and on the speed of social learning. A later paper could contain a bound of the
+kind given here.
+\item \emph{Tightness.} The rate of Theorem~\ref{thm:doubt}(c)(ii) is exact in the worst case only.
+For a given feedback that does not hide the rule change the sharp exponent is not established,
+and the constants are loose (a factor of five to twenty in the examples). With a believed
+reversal hazard the bound can be empty.
+\item \emph{Equilibrium.} (S) and (L) are assumptions on a reduced-form state map. They are verified
+in one forward-looking example with an anticipated-utility public; the fully rational equilibrium
+with learning is not solved.
+\item \emph{Scope.} Two known rules, Gaussian policy noise, a scalar instrument, a public that
+observes the state. Unknown rule parameters, adaptive learning, and true recurring switches (which
+need a tracking error as target) are not covered. Theorem~\ref{thm:modest} is for deterministic
+deviations.
+\item \emph{The trap} is an example, not a characterisation of when learning stalls.
+\item \emph{Section~\ref{sec:transport}}: the Lipschitz constant must come from outside the data;
+beliefs are assumed to be a function of observables under each rule.
+\item No real data are used. The proofs were read by an independent reader, with the same AI
+system; there is no machine-checked proof.
+\end{itemize}
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations,
+exact computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. The proofs and the survey of the literature were each read again independently,
+twice. These readings relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\begin{thebibliography}{99}
+
+\bibitem{P1} T.~Atashbar, Policy-Rule Counterfactuals after the Lucas Critique, Paper 1: When the
+policy instrument is also a signal, version 1.0, 30 November 2026, Zenodo,
+\url{https://doi.org/10.5281/zenodo.24672023}.
+
+\bibitem{BM} F.~Bianchi and L.~Melosi, Modeling the evolution of expectations and uncertainty in
+general equilibrium, \emph{International Economic Review} 57 (2016); draft of February 2015.
+
+\bibitem{BHLP} F.~G.~S.~L.~Brandao, A.~W.~Harrow, J.~R.~Lee and Y.~Peres, Adversarial hypothesis
+testing and a quantum Stein's lemma for restricted measurements, \emph{IEEE Transactions on
+Information Theory} 66(8) (2020), 5037--5054; arXiv:1308.6702.
+
+\bibitem{CS} T.~Cogley and T.~J.~Sargent, Anticipated utility and rational expectations as
+approximations of Bayesian decision making, \emph{International Economic Review} 49 (2008).
+
+\bibitem{EK} D.~Easley and N.~M.~Kiefer, Controlling a stochastic process with unknown parameters,
+\emph{Econometrica} 56(5) (1988), 1045--1064.
+
+\bibitem{ER} G.~W.~Evans and G.~Ramey, Adaptive expectations, underparameterization and the Lucas
+critique, \emph{Journal of Monetary Economics} 53 (2006), 249--264.
+
+\bibitem{FL} D.~Fudenberg and D.~K.~Levine, Self-confirming equilibrium and the Lucas critique,
+\emph{Journal of Economic Theory} 144 (2009), 2354--2371.
+
+\bibitem{Kreps} D.~M.~Kreps, Anticipated utility and dynamic choice, in \emph{Frontiers of Research
+in Economic Theory}, Cambridge University Press, 1998.
+
+\bibitem{LZ} E.~M.~Leeper and T.~Zha, Modest policy interventions, \emph{Journal of Monetary
+Economics} 50(8) (2003), 1673--1700.
+
+\bibitem{MDW} C.~Mendler-D\"unner, F.~Ding and Y.~Wang, Anticipating performativity by predicting
+from predictions, \emph{Advances in Neural Information Processing Systems} 35 (2022);
+arXiv:2208.07331.
+
+\bibitem{MS} G.~Moscarini and L.~Smith, The law of large demand for information,
+\emph{Econometrica} 70 (2002).
+
+\bibitem{NAV} S.~Nitinawarat, G.~K.~Atia and V.~V.~Veeravalli, Controlled sensing for
+multihypothesis testing, \emph{IEEE Transactions on Automatic Control} 58 (2013); arXiv:1205.0858.
+
+\bibitem{Sch} F.~Schorfheide, Learning and monetary policy shifts, \emph{Review of Economic
+Dynamics} 8 (2005), 392--419.
+
+\end{thebibliography}
+\end{document}

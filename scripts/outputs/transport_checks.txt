@@ -1,0 +1,5 @@
+C1 transport formula with overlap: 300 finite models, exact
+C2 Lipschitz interval contains the truth; both McShane extensions are L-Lipschitz, interpolate the data and attain the end points: 2000 instances, exact (truth at the lower end 168 times, at the upper end 165 times)
+C3 integrated interval for the new-rule conditional mean; width 2 L E|b* - b_1| with one regime; a point when the new belief is an observed one: 500 instances, exact
+C4 Gaussian model: linear class gives the transport formula of Paper 1; Lipschitz class with one regime gives |m* - m1| <= L |k* - k1|: 200 instances, exact
+ALL CHECKS PASSED

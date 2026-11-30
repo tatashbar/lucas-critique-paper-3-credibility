@@ -1,0 +1,3 @@
+X1 tilted law: psi(1/2) = (1 + s^2/(4 sigma^2))^(-1/2), mean of Z zero, variance finite and positive: 12 instances
+X2 worst alternative: the normal shift v/(1-theta) attains exp(theta v^2/(2 sigma^2 (1-theta))); 80 other alternative densities stay below (largest ratio 0.9997)
+ALL EXTRA CHECKS PASSED

@@ -1,0 +1,10 @@
+F1 regime-specific solution pi = x/(phi - a) - eps/phi solves Fisher equation and rule: 500 instances, exact
+F2 affinity of two Gaussian densities with different means and variances: 40 instances, error < 1e-18
+F3 model: a = 0.8, phi1 = 2.0, phi0 = 1.2, sigma = 0.5, p_init = 0.3; 200000 paths
+   theta = 0.3: rho = 0.9544; E(1-p_t) at t = 0, 5, 20, 60: 0.2539 0.0108 0.0000 0.0000; bound: 0.7000 0.7000 0.4841 0.0749
+   theta = 0.5: rho = 0.9393; E(1-p_t) at t = 0, 5, 20, 60: 0.2539 0.0108 0.0000 0.0000; bound: 0.7000 0.7000 0.4104 0.0336
+   theta = 0.7: rho = 0.9413; E(1-p_t) at t = 0, 5, 20, 60: 0.2539 0.0108 0.0000 0.0000; bound: 0.7000 0.7000 0.5082 0.0452
+   pathwise identity for the inflation gap holds (tolerance 1e-10); Lbar = 0.6667, sd(x) = 1.6667
+   E|pi_learn - pi_cert| at t = 0, 5, 20, 60: 0.6188 0.0117 0.0000 0.0000; bound with simulated doubt: 0.9296 0.1549 0.0022 0.0000; closed-form bound: 0.9296 0.9296 0.7345 0.2101
+   discounted sum of E|gap| (delta = 0.95, 80 periods): 0.9047; closed-form bound Lbar sd(x) odds^(theta/2)/(1 - delta rho^(1/2)) = 17.3247; mean gap sum 0.00205
+ALL FORWARD-LOOKING CHECKS PASSED
