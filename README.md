@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 30 November 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24672313 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24672314 .
+
 ## What this is
 
 A short paper (`paper/paper3_credibility.pdf`, with its LaTeX source) and the programs that check its formulas
