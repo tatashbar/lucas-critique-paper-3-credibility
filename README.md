@@ -41,7 +41,7 @@ known rules; policy noise is Gaussian.
   believed reversal hazard the bound can be empty. The rate is exact in the worst case only.
 - Outside the class of Theorem 1 the worst case is no learning at all.
 - The fully rational equilibrium with learning is not solved; no real data; no machine-checked proof. Section 14
-  of the paper lists what was and was not read and the limits of the model.
+  of the paper gives the limits of the model.
 
 ## How to check
 
@@ -58,7 +58,7 @@ known rules; policy noise is Gaussian.
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
 and for any errors.

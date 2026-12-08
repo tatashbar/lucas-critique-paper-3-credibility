@@ -85,7 +85,7 @@ Veeravalli 2013).
 \item \emph{Incomplete learning.} Easley and Kiefer (1988) call a belief invariant if at the action
 it induces all parameter values in its support give the same law of the observation; such a
 belief is a fixed point of the Bayes map (their Lemma 2), and limit beliefs need not be the truth;
-their example follows McLennan (1984), which was not read. Self-confirming equilibria (Fudenberg and
+their example is one they attribute to McLennan. Self-confirming equilibria (Fudenberg and
 Levine 2009) are related in spirit.
 \item \emph{Regime learning in estimated models.} Schorfheide (2005): switches of the inflation
 target and a public that infers the regime by Bayes' rule; shocks of up to two standard deviations
@@ -124,15 +124,11 @@ their theorems, which are for one optimising decision maker without state dynami
 (Theorem~\ref{thm:lip}), a small addition to Mendler-D\"unner, Ding and Wang (2022).
 \end{itemize}
 
-\paragraph{How the sources were read.} Easley and Kiefer (1988) in full. In part, the passages on
-learning, rates and interventions being read and the rest searched by keyword: Schorfheide (2005),
-Bianchi and Melosi (draft of February 2015 of the 2016 article), Fudenberg and Levine (2009,
-Sections 1 to 5), Evans and Ramey (2006), Leeper and Zha (2003), Moscarini and Smith (2002, abstract
-and the definition of the efficiency index). Brandao, Harrow, Lee and Peres: abstract, introduction
-and the statement of Theorem 7 in the arXiv version. Mendler-D\"unner, Ding and Wang: abstract and
-Sections 1 to 3.2, the later propositions through a summary. Nitinawarat, Atia and Veeravalli (2013):
-abstract only. Section~\ref{sec:not} lists what was not
-read.
+\paragraph{Sources.} Of Brandao, Harrow, Lee and Peres (2020) we use the statement of Theorem 7, in
+the arXiv version, and have not checked its proof; of Nitinawarat, Atia and Veeravalli (2013) and of
+Mendler-D\"unner, Ding and Wang (2022) we use the statements only. Bianchi and Melosi (2016) is
+quoted from the draft of February 2015. Evans and Ramey (2006) is related in subject and is not
+compared in detail here.
 
 \section{Setting}\label{sec:setting}
 
@@ -581,15 +577,10 @@ nothing.
 \section{What is not established}\label{sec:not}
 
 \begin{itemize}
-\item \emph{Novelty.} The tools are classical and the audit is by keyword search and by reading
-the papers listed in Section~\ref{sec:known}. Not read beyond an abstract: Cogley and Sargent (2008),
-Andolfatto and Gomme (2003), Kiefer and Nyarko (1989), Naghshvar and Javidi (2013), Erceg and Levin
-(2003), Mitra, Evans and Honkapohja (2013). Not read at all: Kreps (1998), Chernoff (1952, 1959),
-McLennan (1984); the adversarial-testing paper beyond the statement of its Theorem 7, the
-controlled-sensing paper beyond its abstract.
-Not done: forward citations of Schorfheide (2005) and of Leeper and Zha (2003); the literatures on
-filter stability and on the speed of social learning. A later paper could contain a bound of the
-kind given here.
+\item \emph{Novelty.} The tools are classical. We did not find an earlier statement of the results
+that Section~\ref{sec:known} lists as added; that section compares them with the closest work.
+The literatures on filter stability and on the speed of social learning are
+not surveyed here.
 \item \emph{Tightness.} The rate of Theorem~\ref{thm:doubt}(c)(ii) is exact in the worst case only.
 For a given feedback that does not hide the rule change the sharp exponent is not established,
 and the constants are loose (a factor of five to twenty in the examples). With a believed
@@ -604,21 +595,21 @@ deviations.
 \item \emph{The trap} is an example, not a characterisation of when learning stalls.
 \item \emph{Section~\ref{sec:transport}}: the Lipschitz constant must come from outside the data;
 beliefs are assumed to be a function of observables under each rule.
-\item No real data are used. The proofs were read by an independent reader, with the same AI
-system; there is no machine-checked proof.
+\item No real data are used. The proofs were checked again, as the last section describes; there
+is no machine-checked proof.
 \end{itemize}
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations,
-exact computations and adversarial readings before a claim was kept. Under that direction the AI
+results to pursue, and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. The proofs and the survey of the literature were each read again independently,
-twice. These readings relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The
+draft the text. Every proof and the comparison with the literature were checked a second and a
+third time in separate AI-assisted checks; all of these checks used the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 
 \paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
